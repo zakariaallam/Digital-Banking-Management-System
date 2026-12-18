@@ -12,7 +12,7 @@ class UserCreate(UserBase):
 
 class UserUpdate(BaseModel):
     nom: str | None = Field(min_length=2,max_length=100,default=None)
-    prenome: str | None = Field(min_length=2,max_length=100,default=None)
+    prenom: str | None = Field(min_length=2,max_length=100,default=None)
     email: EmailStr | None = None
     status: UserStatus | None = None
     

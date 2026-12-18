@@ -1,7 +1,9 @@
 from sqlalchemy.orm import Mapped , mapped_column ,relationship
 from digital_banking_management_system.core.database import Base
 from sqlalchemy.orm import Mapped , mapped_column ,relationship
-from digital_banking_management_system.users.models import User 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from digital_banking_management_system.users.models import User 
 from sqlalchemy import Integer ,ForeignKey,String,Numeric,Enum,DateTime,UniqueConstraint
 from decimal import Decimal
 import enum

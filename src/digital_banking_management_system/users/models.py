@@ -4,18 +4,17 @@ from sqlalchemy import String, Integer, ForeignKey, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from digital_banking_management_system.core.database import Base
-from typing import TYPE_CHECKING
-if TYPE_CHECKING:
-    from digital_banking_management_system.accounts.models import Compte 
+
+from digital_banking_management_system.accounts.models import Compte 
 
 
 class RoleName(str,enum.Enum):
-    CLIENT = "CLIENT",
-    GESTIONNAIRE = "GESTIONNAIRE",
+    CLIENT = "CLIENT"
+    GESTIONNAIRE = "GESTIONNAIRE"
     ADMIN = "ADMIN"
     
 class UserStatus(str,enum.Enum):
-    ACTIVE = "ACTIVE",
+    ACTIVE = "ACTIVE"
     BLOQUE = "BLOQUE"
     
 class Role(Base):
@@ -74,4 +73,4 @@ class User(Base):
     
     role: Mapped["Role"] = relationship(back_populates="users")
 
-    comptes: Mapped[list['Compte']] = relationship(back_populates="users")
+    comptes: Mapped[list['Compte']] = relationship(back_populates="user")
